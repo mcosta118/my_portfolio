@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Murilo Costa de Oliveira | Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: #1f2937;
+      color: white;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    nav a {
+      margin-left: 20px;
+      color: white;
+      text-decoration: none;
+    }
+
+    section {
+      padding: 60px 40px;
+    }
+
+    .hero {
+      text-align: center;
+      background: #f3f4f6;
+    }
+
+    .skills ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .skills li {
+      padding: 15px;
+      background: #e5e7eb;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px;
+      }
+
+      nav a {
+        margin: 0 16px 0 0;
+      }
+
+      section {
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Murilo Costa de Oliveira</h1>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h2>Welcome to My Portfolio</h2>
+      <p>I am a data science professional passionate about turning data into insights.</p>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        Write a short introduction about yourself, your interests, and your experience
+        working with data.
+      </p>
+    </section>
+
+    <section id="skills" class="skills">
+      <h2>Data Science Skills</h2>
+      <ul>
+        <li>Python</li>
+        <li>SQL</li>
+        <li>Data Visualization</li>
+        <li>Machine Learning</li>
+        <li>Statistical Analysis</li>
+        <li>Data Cleaning</li>
+        <li>Pandas and NumPy</li>
+        <li>Jupyter Notebook</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
