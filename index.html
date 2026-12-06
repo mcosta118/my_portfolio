@@ -4,71 +4,348 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Murilo Costa de Oliveira | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --cream: #f7f4ed;
+      --paper: #fffdf8;
+      --ink: #26322d;
+      --muted: #68746e;
+      --sage: #87998b;
+      --sage-dark: #4f6558;
+      --line: #dedfd7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.7;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin-top: 0;
+      font-family: "Playfair Display", serif;
+      line-height: 1.12;
+    }
+
+    a {
+      color: inherit;
     }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 40px;
-      background: #1f2937;
-      color: white;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 32px;
+      background: transparent;
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
     }
 
     nav a {
-      margin-left: 20px;
-      color: white;
+      position: relative;
+      font-size: 0.92rem;
+      font-weight: 500;
       text-decoration: none;
     }
 
+    nav a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -6px;
+      left: 0;
+      height: 1px;
+      background: var(--sage-dark);
+      transform: scaleX(0);
+      transition: transform 180ms ease;
+    }
+
+    nav a:hover::after,
+    nav a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    main {
+      overflow: hidden;
+    }
+
     section {
-      padding: 60px 40px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 88px 32px;
     }
 
     .hero {
-      text-align: center;
-      background: #f3f4f6;
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 64px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--sage-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      max-width: 650px;
+      margin-bottom: 24px;
+      font-size: clamp(3.4rem, 7vw, 6.4rem);
+      letter-spacing: -0.045em;
+    }
+
+    .hero h2 em {
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+      margin: 0 0 32px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 22px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--sage-dark);
+      border-color: var(--sage-dark);
+      transform: translateY(-2px);
+    }
+
+    .hero-mark {
+      position: relative;
+      min-height: 420px;
+      border: 1px solid var(--line);
+      border-radius: 48% 48% 18px 18px;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255, 253, 248, 0.95) 0 18%, transparent 18.5%),
+        linear-gradient(145deg, #aebbad 0%, #7f9685 100%);
+    }
+
+    .hero-mark::before {
+      content: "";
+      position: absolute;
+      width: 58%;
+      aspect-ratio: 1;
+      top: 18%;
+      left: 21%;
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      border-radius: 50%;
+    }
+
+    .hero-mark::after {
+      content: "DATA  ·  INSIGHT";
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+    }
+
+    #about {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 72px;
+    }
+
+    #about h2,
+    #skills h2 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      letter-spacing: -0.03em;
+    }
+
+    .about-intro {
+      color: var(--sage-dark);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      line-height: 1.35;
+    }
+
+    .about-copy p {
+      max-width: 680px;
+      color: var(--muted);
+    }
+
+    .about-copy strong {
+      display: block;
+      margin-top: 28px;
+      color: var(--ink);
+      font-family: "Playfair Display", serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    #skills {
+      border-top: 1px solid var(--line);
+    }
+
+    .skills-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+
+    .skills-heading p {
+      max-width: 360px;
+      margin: 0 0 8px;
+      color: var(--muted);
+    }
+
+    #skills h2 {
+      margin: 0;
     }
 
     .skills ul {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
       list-style: none;
       padding: 0;
     }
 
     .skills li {
-      padding: 15px;
-      background: #e5e7eb;
-      border-radius: 6px;
-      text-align: center;
+      min-height: 110px;
+      display: flex;
+      align-items: flex-end;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255, 253, 248, 0.58);
+      font-weight: 500;
+      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
     }
 
-    @media (max-width: 600px) {
+    .skills li:hover {
+      border-color: var(--sage);
+      background: var(--paper);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 760px) {
       header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
         padding: 20px;
       }
 
-      nav a {
-        margin: 0 16px 0 0;
+      nav {
+        gap: 14px;
       }
 
       section {
-        padding: 40px 20px;
+        padding: 64px 20px;
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .hero h2 {
+        font-size: clamp(3.2rem, 15vw, 5rem);
+      }
+
+      .hero-mark {
+        min-height: 300px;
+      }
+
+      #about {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .skills-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .skills ul {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .skills ul {
+        grid-template-columns: 1fr;
+      }
+
+      .skills li {
+        min-height: 82px;
       }
     }
   </style>
@@ -85,38 +362,77 @@
 
   <main>
     <section id="home" class="hero">
-      <h2>Welcome to My Portfolio</h2>
-      <p>I am a data science professional passionate about turning data into insights.</p>
+      <div class="hero-content">
+        <p class="eyebrow">Data Science Portfolio</p>
+        <h2>Turning data into <em>meaningful</em> insight.</h2>
+        <p class="hero-copy">
+          I am a data science professional passionate about exploring patterns,
+          solving problems, and making complex information easier to understand.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#about">Discover my work</a>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true"></div>
     </section>
 
     <section id="about">
-      <h2>About Me</h2>
-      <p>
-        I'm a curious and driven individual with a passion for learning, problem-solving,
-        and discovering the stories hidden within data.
-      </p>
-      <p>
-        I enjoy approaching challenges with an analytical mindset, exploring different
-        perspectives, and turning complex information into meaningful insights. My
-        interest in Data Science comes from the opportunity to combine logical thinking,
-        creativity, and technology to solve real-world problems.
-      </p>
-      <p>
-        Beyond the technical side, I value communication, adaptability, and continuous
-        growth. I believe that understanding people is just as important as understanding
-        data, and that the most meaningful solutions come from combining both.
-      </p>
-      <p>
-        I'm constantly looking for opportunities to expand my knowledge, strengthen my
-        skills, and challenge myself in new ways. My goal is to use data to make
-        information more accessible, uncover valuable insights, and contribute to
-        decisions that make a difference.
-      </p>
-      <p><strong>I'm not just interested in what the data says, but in understanding what it means and what we can do with it.</strong></p>
+      <div>
+        <p class="eyebrow">About me</p>
+        <h2>Beyond the Algorithm</h2>
+      </div>
+      <div class="about-copy">
+        <p class="about-intro">
+          I believe technology should serve humanity, not the other way around.
+        </p>
+        <p>
+          As I step into the world of Artificial Intelligence and Data Science, I'm driven
+          by a vision that extends beyond innovation for the sake of innovation. I want to
+          be part of a future where intelligent systems are developed with purpose,
+          responsibility, compassion, and respect for all forms of life.
+        </p>
+        <p>
+          I'm fascinated by the potential of AI to help address some of the world's most
+          complex challenges. From improving food systems, protecting animals, preserving
+          natural resources, and making data centers more sustainable, to expanding access
+          to education, addressing homelessness, supporting communities affected by
+          conflict, and improving access to essential resources.
+        </p>
+        <p>
+          I'm equally interested in the human side of progress: protecting truth and
+          transparency in media, promoting responsible conversations around gender
+          identity and sex education, supporting meaningful charitable initiatives, and
+          exploring how ancient wisdom, the divine feminine, and the divine masculine can
+          inform our understanding of balance, connection, and human development.
+        </p>
+        <p>
+          I believe the future of AI should not be measured solely by how much we can
+          automate, how quickly we can produce, or how much profit we can generate. It
+          should also be measured by how effectively we can reduce suffering, protect our
+          environment, empower individuals, and create opportunities for generations to
+          come.
+        </p>
+        <p>
+          My values are rooted in curiosity, continuous learning, empathy, integrity,
+          critical thinking, and a willingness to question existing systems.
+        </p>
+        <p>
+          I don't believe technology has all the answers. But I believe that when
+          intelligence is paired with wisdom, ethical responsibility, and genuine human
+          intention, it can become an extraordinary tool for positive change.
+        </p>
+        <p><strong>I want to contribute to a future where innovation has a conscience, progress has a purpose, and intelligence serves something greater than itself.</strong></p>
+      </div>
     </section>
 
     <section id="skills" class="skills">
-      <h2>Data Science Skills</h2>
+      <div class="skills-heading">
+        <div>
+          <p class="eyebrow">Capabilities</p>
+          <h2>Data science skills</h2>
+        </div>
+        <p>A practical toolkit for turning raw information into clear, useful decisions.</p>
+      </div>
       <ul>
         <li>Python</li>
         <li>SQL</li>
